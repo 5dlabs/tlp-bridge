@@ -1,0 +1,27 @@
+apiVersion: ankra.io/v1
+kind: Application
+metadata:
+  name: "tlp-bridge"
+  version: "0.1.0"
+  app_version: "0.1.0"
+  description: "Three Little Pigs Masonry field SMS, Jobber, and QuickBooks Online Go bridge service (5dlabs/tlp-bridge)."
+  sources:
+    - "https://github.com/5dlabs/tlp-bridge"
+  maintainers:
+    - name: "5dlabs"
+      url: "https://github.com/5dlabs"
+options:
+  - name: "image_tag"
+    type: "string"
+    required: false
+    description: "Container image tag to deploy from the Ankra registry (immutable digest or commit SHA)."
+  - name: "replicas"
+    type: "number"
+    default: "1"
+    required: false
+    description: "Number of tlp-bridge pod replicas."
+  - name: "public_base_url"
+    type: "string"
+    default: "https://tlp-dev.5dlabs.ai"
+    required: false
+    description: "Public HTTPS base URL exposed via Cloudflare Tunnel."
