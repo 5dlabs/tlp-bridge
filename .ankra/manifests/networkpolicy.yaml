@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: tlp-bridge
+  labels:
+    app.kubernetes.io/name: tlp-bridge
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: tlp-bridge
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+    - ports:
+        - port: 3456
+          protocol: TCP
