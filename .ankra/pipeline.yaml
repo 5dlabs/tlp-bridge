@@ -39,10 +39,17 @@ stages:
       go vet ./...
       go test -v ./...
 
+  - name: "scan"
+    kind: "scan"
+    needs:
+      - "checkout"
+
   - name: "gate"
     kind: "gate"
     needs:
       - "go-test"
+      - "scan"
     gate:
       require_stages:
         - "go-test"
+        - "scan"
