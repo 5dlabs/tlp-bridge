@@ -43,6 +43,10 @@ stages:
     kind: "scan"
     needs:
       - "checkout"
+    scan:
+      scanners:
+        - "semgrep"
+        - "checkov"
 
   - name: "gate"
     kind: "gate"
