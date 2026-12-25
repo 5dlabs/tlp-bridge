@@ -1,11 +1,11 @@
-FROM golang:1.24-alpine AS build
+FROM golang:1.25-alpine AS build
 
 WORKDIR /src
 COPY go.mod ./
 COPY cmd ./cmd
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/tlp-bridge ./cmd/server
 
-FROM alpine:3.21
+FROM alpine:3.25
 RUN adduser -D -u 10001 appuser
 WORKDIR /app
 COPY --from=build /out/tlp-bridge /app/tlp-bridge
