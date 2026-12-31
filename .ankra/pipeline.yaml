@@ -34,6 +34,8 @@ stages:
       - "checkout"
     image: "golang:1.24-alpine"
     timeout: "10m"
+    resources:
+      memory: "7680Mi"
     run: |
       set -eu
       go vet ./...
